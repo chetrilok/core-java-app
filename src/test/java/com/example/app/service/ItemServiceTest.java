@@ -13,7 +13,8 @@ class ItemServiceTest {
         service.addItem(new Item(1, "Mouse", 25.00));
 
         assertEquals(1, service.getAllItems().size());
-        assertEquals("Mouse", service.getAllItems().get(0).name());
+        //assertEquals("Mouse", service.getAllItems().get(0).name()); // Java 17
+        assertEquals("Mouse", service.getAllItems().getFirst().name()); // Java 21
     }
 
     @Test
